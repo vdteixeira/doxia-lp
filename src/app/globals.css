@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0a;
+  --color-foreground: #f5f5f0;
+  --color-teal: #0d9488;
+  --color-teal-dark: #0f766e;
+  --color-teal-light: #14b8a6;
+  --color-teal-glow: rgba(13, 148, 136, 0.15);
+  --color-cream: #f5f5f0;
+  --color-muted: #a3a3a3;
+  --color-surface: #141414;
+  --color-surface-light: #1a1a1a;
+  --color-border: #262626;
+  --color-border-light: #333333;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-teal-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-teal {
+  background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Code pill */
+.code-pill {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono), monospace;
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  border-color: var(--color-teal);
+  box-shadow: 0 0 30px var(--color-teal-glow);
+  transform: translateY(-2px);
+}
+
+/* Step animation */
+@keyframes step-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.step-animate {
+  animation: step-pulse 3s ease-in-out infinite;
+}
+.step-animate:nth-child(2) { animation-delay: 0.4s; }
+.step-animate:nth-child(3) { animation-delay: 0.8s; }
+
+/* Chat typing indicator */
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+.typing-dot:nth-child(1) { animation: typing 1.4s infinite; }
+.typing-dot:nth-child(2) { animation: typing 1.4s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing 1.4s infinite 0.4s; }
+
+/* Glow badge */
+.glow-badge {
+  box-shadow: 0 0 12px var(--color-teal-glow);
+}
+
+/* Comparison table */
+.comparison-cell-yes {
+  color: var(--color-teal-light);
+}
+.comparison-cell-no {
+  color: #6b7280;
+}
+
+/* Pricing card highlight */
+.pricing-popular {
+  border-color: var(--color-teal);
+  box-shadow: 0 0 40px var(--color-teal-glow);
+}
